@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NOVA - Shop Everything You Love.">
+<title>NOVA | Shop Everything You Love</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+--blue:#B28B5E;
+--blue-dark:#795333;
+--black:#38271E;
+--grey:#88796D;
+--light:#F5EFE5;
+--white:#FFFCF7;
+--border:#E8DCCB;
+--shadow:0 10px 35px rgba(65,43,25,.09);
+--gold:#C49A63;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;scroll-behavior:smooth}
+body{background:var(--white);color:var(--black)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.container{width:90%;max-width:1250px;margin:auto}
+.section{padding:85px 0}
+.section-heading{text-align:center;margin-bottom:40px}
+.section-heading span,.about-label{color:var(--blue-dark);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px}
+.section-heading h2{font-size:34px;margin:12px 0}
+.section-heading p{color:var(--grey);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--black);color:white;padding:14px 25px;border-radius:4px;font-size:13px;font-weight:600;transition:.3s}
+.btn:hover{background:var(--blue-dark);transform:translateY(-3px)}
+.btn-blue{background:var(--blue-dark)}
+.btn-blue:hover{background:var(--black)}
+.btn-light{background:var(--white);color:var(--black);border:1px solid var(--border)}
+.btn-light:hover{color:white}
+.topbar{background:#38271E;color:#F9EBD8;text-align:center;padding:10px;font-size:11px;letter-spacing:1px}
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,252,247,.97);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.nav-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:30px;font-weight:800;letter-spacing:3px}
+.logo span{color:var(--blue-dark)}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{font-size:13px;font-weight:500;transition:.3s}
+.nav-links a:hover{color:var(--blue-dark)}
+.nav-actions{display:flex;align-items:center;gap:18px}
+.icon-btn{background:transparent;color:var(--black);font-size:18px;position:relative}
+.count{position:absolute;top:-9px;right:-10px;background:var(--blue-dark);color:white;width:18px;height:18px;border-radius:50%;font-size:10px;display:grid;place-items:center}
+.login-btn{background:var(--black);color:white;padding:10px 18px;border-radius:4px;font-size:12px;font-weight:600}
+.menu-btn{display:none;background:none;font-size:22px;color:var(--black)}
+.hero{min-height:590px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(35,23,16,.88),rgba(35,23,16,.48),rgba(35,23,16,.08)),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800') center/cover}
+.hero-content{max-width:630px;padding:90px 0}
+.hero-label{color:#E8C99D;font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.15;margin:20px 0}
+.hero h1 span{color:#E8C99D}
+.hero p{color:#F0E8DE;font-size:15px;line-height:1.9;max-width:500px}
+.hero-buttons{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:32px 0}
+.feature{display:flex;align-items:center;justify-content:center;gap:13px}
+.feature i{font-size:25px;color:var(--blue-dark)}
+.feature h4{font-size:13px}
+.feature p{color:var(--grey);font-size:11px;margin-top:5px}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.category-card{height:240px;position:relative;overflow:hidden;border-radius:7px;cursor:pointer;background:#ddd}
+.category-card img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.category-card:hover img{transform:scale(1.08)}
+.category-card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(38,24,15,.78))}
+.category-content{position:absolute;bottom:22px;left:22px;color:white;z-index:2}
+.category-content h3{font-size:21px}
+.category-content p{font-size:12px;margin-top:6px;color:#eee}
+.shop-section,.contact-section{background:var(--light)}
+.shop-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;margin-bottom:30px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{background:var(--white);border:1px solid var(--border);padding:9px 15px;border-radius:25px;font-size:11px;transition:.3s;color:var(--black)}
+.filter-btn.active,.filter-btn:hover{background:var(--black);color:white}
+.search-sort{display:flex;gap:9px}
+.search-sort input,.search-sort select{border:1px solid var(--border);background:var(--white);padding:11px;border-radius:4px;font-size:12px;outline:none;max-width:190px;color:var(--black)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product-card{background:var(--white);border:1px solid var(--border);border-radius:7px;overflow:hidden;transition:.3s}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.product-image{height:235px;background:#EFE6D9;position:relative;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.product-card:hover .product-image img{transform:scale(1.06)}
+.discount{position:absolute;top:13px;left:13px;background:var(--blue-dark);color:white;padding:6px 9px;border-radius:3px;font-size:10px;font-weight:700}
+.wish-btn{position:absolute;top:12px;right:12px;width:34px;height:34px;background:var(--white);border-radius:50%;color:var(--black)}
+.wish-btn.active{color:#C44B54}
+.product-info{padding:16px}
+.product-category{color:var(--blue-dark);text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:1px}
+.product-info h3{font-size:14px;margin:8px 0}
+.rating{color:#C89543;font-size:12px;margin-bottom:11px}
+.price{font-weight:700;font-size:17px}
+.old-price{font-size:11px;color:#A99A8B;text-decoration:line-through;margin-left:6px;font-weight:400}
+.product-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:15px}
+.product-buttons button{padding:10px 5px;border-radius:4px;font-size:10px;font-weight:600;transition:.3s}
+.add-cart{background:var(--black);color:white}
+.buy-now{background:#EFE2CF;color:#65462D}
+.add-cart:hover,.buy-now:hover{background:var(--blue-dark);color:white}
+.empty-products{grid-column:1/-1;text-align:center;padding:45px;color:var(--grey)}
+.offer{background:#EFE3D2;padding:65px 40px;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.offer span{color:var(--blue-dark);font-size:12px;font-weight:700;letter-spacing:2px}
+.offer h2{font-size:34px;margin:12px 0}
+.offer p{color:var(--grey);font-size:13px}
+
+/* ABOUT US */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-grid>div>img{width:100%;height:390px;object-fit:cover;border-radius:8px}
+.about-grid h2{font-size:35px;margin:14px 0}
+.about-grid p{color:var(--grey);line-height:2;font-size:13px;margin-bottom:16px}
+
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{padding:30px 22px;text-align:center;border:1px solid var(--border);border-radius:7px;transition:.3s;background:var(--white)}
+.why-card:hover{box-shadow:var(--shadow);transform:translateY(-5px)}
+.why-card i{font-size:30px;color:var(--blue-dark);margin-bottom:17px}
+.why-card h3{font-size:16px;margin-bottom:10px}
+.why-card p{color:var(--grey);font-size:12px;line-height:1.9}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.contact-info h2{font-size:30px;margin-bottom:15px}
+.contact-info p{font-size:13px;line-height:1.9;color:var(--grey)}
+.contact-detail{display:flex;align-items:center;gap:14px;margin-top:23px}
+.contact-detail i{width:43px;height:43px;display:grid;place-items:center;background:#EFE2CF;color:var(--blue-dark);border-radius:7px;flex-shrink:0}
+.contact-detail h4{font-size:12px}
+.contact-detail span{font-size:11px;color:var(--grey)}
+.contact-detail a:hover{color:var(--blue-dark);text-decoration:underline}
+.contact-form{background:var(--white);padding:30px;border-radius:8px;box-shadow:var(--shadow)}
+.contact-form h3{font-size:20px;margin-bottom:20px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-size:12px;font-weight:600;margin-bottom:7px}
+.form-group input,.form-group textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:4px;outline:none;font-size:12px;background:#FFFEFB;color:var(--black)}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--blue-dark)}
+.form-group textarea{resize:vertical}
+.newsletter{background:#38271E;color:white;padding:55px 20px;text-align:center}
+.newsletter h2{font-size:29px;margin-bottom:10px}
+.newsletter p{color:#D6C8B9;font-size:12px;margin-bottom:20px}
+.newsletter form{max-width:470px;display:flex;gap:8px;margin:auto}
+.newsletter input{flex:1;min-width:0;padding:13px;border:none;border-radius:4px;outline:none;font-size:12px;background:#FFFCF7}
+footer{background:#291D17;color:white;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}
+.footer-grid h3{font-size:14px;margin-bottom:18px}
+.footer-grid p,.footer-grid a{font-size:11px;color:#D0C3B6;line-height:2.5;display:block}
+.footer-grid a:hover{color:#E8C99D}
+.socials{display:flex;gap:16px;margin-top:15px}
+.socials a{font-size:17px}
+.copyright{border-top:1px solid #59483B;margin-top:35px;padding-top:20px;text-align:center;color:#C7B8A9;font-size:11px;line-height:2}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:190;display:none}
+.overlay.show{display:block}
+.cart-sidebar{position:fixed;top:0;right:-450px;width:min(420px,100%);height:100%;background:var(--white);z-index:200;padding:23px;display:flex;flex-direction:column;transition:.4s}
+.cart-sidebar.show{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.cart-header h2{font-size:20px}
+.close-btn{background:none;font-size:24px;color:var(--black)}
+.cart-items{flex:1;overflow-y:auto;padding:15px 0}
+.cart-item{display:flex;gap:12px;border-bottom:1px solid var(--border);padding:13px 0}
+.cart-item img{width:75px;height:80px;object-fit:cover;border-radius:5px}
+.cart-details{flex:1}
+.cart-details h4{font-size:12px;margin-bottom:7px}
+.cart-details p{color:var(--blue-dark);font-size:12px;font-weight:700;margin-bottom:9px}
+.quantity{display:flex;align-items:center;gap:10px}
+.quantity button{width:25px;height:25px;background:var(--light);border-radius:4px;color:var(--black)}
+.remove-btn{color:#B94B4B;background:transparent;font-size:11px;margin-left:5px}
+.cart-footer{border-top:1px solid var(--border);padding-top:17px}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:15px;font-size:15px;font-weight:700}
+.cart-footer .btn{width:100%}
+.modal{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{position:relative;background:var(--white);width:100%;max-width:460px;max-height:90vh;overflow-y:auto;padding:30px;border-radius:8px;animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;right:18px;top:14px;background:none;font-size:23px;color:var(--black)}
+.modal-box h2{font-size:23px;margin-bottom:8px}
+.modal-subtitle{color:var(--grey);font-size:12px;margin-bottom:20px}
+.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
+.auth-tabs button{flex:1;padding:11px;background:var(--light);border-radius:4px;font-size:12px;color:var(--black)}
+.auth-tabs button.active{background:var(--black);color:white}
+.auth-form .btn{width:100%}
+.auth-switch{font-size:12px;text-align:center;margin-top:17px;color:var(--grey)}
+.auth-switch button{color:var(--blue-dark);background:none;font-weight:700}
+.quick-product{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.quick-product img{width:100%;border-radius:7px}
+.quick-product h3{font-size:18px;margin:9px 0}
+.quick-product p{font-size:12px;line-height:1.8;color:var(--grey);margin:12px 0}
+.checkout-summary{background:var(--light);padding:16px;border-radius:6px;margin:17px 0;font-size:12px}
+.checkout-summary div{display:flex;justify-content:space-between;margin:7px 0}
+.checkout-summary .total{border-top:1px solid var(--border);padding-top:10px;font-weight:700}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);background:var(--black);color:white;padding:14px 23px;border-radius:5px;font-size:12px;z-index:500;transition:.4s;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.back-top{position:fixed;bottom:25px;right:25px;width:43px;height:43px;border-radius:50%;background:var(--blue-dark);color:white;font-size:17px;display:none;z-index:90;box-shadow:var(--shadow)}
+.back-top.show{display:block}
+
+@media(max-width:1000px){
+.nav-links{gap:14px}
+.product-grid{grid-template-columns:repeat(3,1fr)}
+.features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+.nav-inner{min-height:68px}
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:68px;left:0;width:100%;background:var(--white);padding:22px 5%;flex-direction:column;align-items:flex-start;box-shadow:var(--shadow)}
+.nav-links.show{display:flex}
+.nav-links a{padding:5px 0}
+.login-btn{padding:9px 11px}
+.hero{min-height:490px}
+.category-grid{grid-template-columns:repeat(2,1fr)}
+.product-grid{grid-template-columns:repeat(2,1fr);gap:13px}
+.product-image{height:180px}
+.about-grid,.contact-grid{grid-template-columns:1fr}
+.why-grid{grid-template-columns:1fr}
+.offer{flex-direction:column;align-items:flex-start}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+.container{width:93%}
+.logo{font-size:24px}
+.nav-actions{gap:12px}
+.nav-actions .icon-btn{font-size:16px}
+.hero{min-height:440px}
+.section{padding:55px 0}
+.section-heading h2{font-size:26px}
+.features{gap:20px 10px}
+.feature{justify-content:flex-start}
+.feature h4{font-size:11px}
+.feature p{font-size:10px}
+.category-card{height:155px}
+.category-content h3{font-size:15px}
+.product-image{height:155px}
+.product-info{padding:11px}
+.product-info h3{font-size:12px}
+.price{font-size:14px}
+.product-buttons button{font-size:9px}
+.shop-controls{align-items:flex-start}
+.search-sort{width:100%}
+.search-sort input{flex:1;min-width:0}
+.search-sort select{max-width:125px}
+.footer-grid{gap:22px}
+.newsletter form{flex-direction:column}
+.quick-product{grid-template-columns:1fr}
+.modal-box{padding:24px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+FREE SHIPPING ON ORDERS ABOVE ₹999 | SHOP YOUR FAVOURITES TODAY
+</div>
+
+<header class="navbar">
+<div class="container nav-inner">
+<a href="#home" class="logo">NO<span>VA.</span></a>
+
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#categories">Categories</a>
+<a href="#about">About Us</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="nav-actions">
+<button class="icon-btn" onclick="focusSearch()" aria-label="Search"><i class="fas fa-search"></i></button>
+<button class="icon-btn" onclick="showWishlist()" aria-label="Wishlist"><i class="far fa-heart"></i><span class="count" id="wishCount">0</span></button>
+<button class="icon-btn" onclick="openCart()" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="count" id="cartCount">0</span></button>
+<button class="login-btn" id="loginButton" onclick="openAuth()">Login</button>
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Menu"><i class="fas fa-bars"></i></button>
+</div>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+<span class="hero-label">Welcome to NOVA Store</span>
+<h1>Discover Your Style,<br><span>Shop Your World.</span></h1>
+<p>Explore a world of premium products, modern fashion, latest electronics and everyday essentials. Everything you love, all in one place.</p>
+<div class="hero-buttons">
+<a href="#shop" class="btn btn-blue">Shop Now <i class="fas fa-arrow-right"></i></a>
+<a href="#categories" class="btn btn-light">Explore Categories</a>
+</div>
+</div>
+</div>
+</section>
+
+<div class="container">
+<div class="features">
+<div class="feature"><i class="fas fa-truck-fast"></i><div><h4>Free Shipping</h4><p>On orders above ₹999</p></div></div>
+<div class="feature"><i class="fas fa-shield-halved"></i><div><h4>Secure Shopping</h4><p>Safe shopping experience</p></div></div>
+<div class="feature"><i class="fas fa-rotate-left"></i><div><h4>Easy Returns</h4><p>Simple return policy</p></div></div>
+<div class="feature"><i class="fas fa-headset"></i><div><h4>Customer Support</h4><p>We're here to help</p></div></div>
+</div>
+</div>
+
+<section class="section" id="categories">
+<div class="container">
+<div class="section-heading">
+<span>Explore Collections</span>
+<h2>Popular Categories</h2>
+<p>Discover something special in every collection.</p>
+</div>
+<div class="category-grid">
+<div class="category-card" onclick="filterCategory('Electronics')"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600" alt="Electronics" loading="lazy"><div class="category-content"><h3>Electronics</h3><p>Explore collection →</p></div></div>
+<div class="category-card" onclick="filterCategory('Fashion')"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600" alt="Fashion" loading="lazy"><div class="category-content"><h3>Fashion</h3><p>Explore collection →</p></div></div>
+<div class="category-card" onclick="filterCategory('Shoes')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Shoes" loading="lazy"><div class="category-content"><h3>Shoes</h3><p>Explore collection →</p></div></div>
+<div class="category-card" onclick="filterCategory('Watches')"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Watches" loading="lazy"><div class="category-content"><h3>Watches</h3><p>Explore collection →</p></div></div>
+<div class="category-card" onclick="filterCategory('Accessories')"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600" alt="Accessories" loading="lazy"><div class="category-content"><h3>Accessories</h3><p>Explore collection →</p></div></div>
+<div class="category-card" onclick="filterCategory('Home & Living')"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600" alt="Home and Living" loading="lazy"><div class="category-content"><h3>Home & Living</h3><p>Explore collection →</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="section shop-section" id="shop">
+<div class="container">
+<div class="section-heading">
+<span>Our Collection</span>
+<h2>Featured Products</h2>
+<p>Find your favourite products at amazing prices.</p>
+</div>
+
+<div class="shop-controls">
+<div class="filters" id="filters">
+<button class="filter-btn active" data-category="All">All Products</button>
+<button class="filter-btn" data-category="Electronics">Electronics</button>
+<button class="filter-btn" data-category="Fashion">Fashion</button>
+<button class="filter-btn" data-category="Shoes">Shoes</button>
+<button class="filter-btn" data-category="Watches">Watches</button>
+<button class="filter-btn" data-category="Accessories">Accessories</button>
+<button class="filter-btn" data-category="Home & Living">Home</button>
+</div>
+<div class="search-sort">
+<input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products">
+<select id="sortSelect" aria-label="Sort products">
+<option value="default">Sort By</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
+</div>
+</div>
+
+<div class="product-grid" id="productGrid"></div>
+</div>
+</section>
+
+<section class="section" id="offers">
+<div class="container">
+<div class="offer">
+<div>
+<span>EXCLUSIVE NOVA OFFER</span>
+<h2>Upgrade Your Lifestyle.</h2>
+<p>Explore our collection and discover great deals on selected products.</p>
+</div>
+<a href="#shop" class="btn btn-blue">Shop Offers <i class="fas fa-arrow-right"></i></a>
+</div>
+</div>
+</section>
+
+<!-- ABOUT US: COMPLETE INFORMATION IN ONE PARAGRAPH -->
+<section class="section" id="about">
+<div class="container about-grid">
+
+<div>
+<img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=900"
+alt="NOVA shopping experience" loading="lazy">
+</div>
+
+<div>
+<span class="about-label">ABOUT OUR BRAND</span>
+
+<h2>Welcome to NOVA</h2>
+
+<p>
+NOVA is a modern online shopping platform created to make shopping simple, convenient and enjoyable. Our vision is to bring fashion, electronics, accessories and lifestyle products together in one place. We believe in combining modern design, user-friendly technology and a smooth shopping experience to make online shopping accessible to everyone. My name is Gaurav Rajput, and I am the creator and developer of this website. I am currently pursuing a Bachelor of Commerce (B.Com) and have a strong interest in technology, computer applications and web development. I have knowledge of MS Office, Microsoft Excel, Microsoft PowerPoint, HTML, CSS and JavaScript. My skills include working with office applications, organising data, creating professional presentations, designing web pages and developing interactive website features. I created NOVA as a practical project to apply my technical knowledge, improve my development skills and explore the world of e-commerce website design. I believe in continuous learning, creativity, dedication and improving my abilities to build meaningful digital experiences.
+</p>
+
+<a href="#shop" class="btn btn-blue">
+Discover More <i class="fas fa-arrow-right"></i>
+</a>
+
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<span>Our Advantages</span>
+<h2>Why Choose NOVA?</h2>
+<p>We make your shopping experience better.</p>
+</div>
+<div class="why-grid">
+<div class="why-card"><i class="fas fa-gem"></i><h3>Quality Products</h3><p>Discover carefully selected products that combine quality, design and value.</p></div>
+<div class="why-card"><i class="fas fa-tags"></i><h3>Affordable Prices</h3><p>Enjoy exciting offers and great value on your favourite products.</p></div>
+<div class="why-card"><i class="fas fa-heart"></i><h3>Customer First</h3><p>Your satisfaction and shopping experience are important to us.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section contact-section" id="contact">
+<div class="container">
+
+<div class="section-heading">
+<span>Get In Touch</span>
+<h2>Contact Us</h2>
+<p>Have a question? We'd love to hear from you.</p>
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-info">
+<h2>Let's Talk.</h2>
+<p>If you have any questions, suggestions or feedback, feel free to contact the NOVA team.</p>
+
+<div class="contact-detail">
+<i class="fas fa-user"></i>
+<div>
+<h4>Website Creator</h4>
+<span>Gaurav Rajput</span>
+</div>
+</div>
+
+<div class="contact-detail">
+<i class="fas fa-envelope"></i>
+<div>
+<h4>Email Address</h4>
+<span><a href="mailto:Gauravnova@gmail.com">Gauravnova@gmail.com</a></span>
+</div>
+</div>
+
+<div class="contact-detail">
+<i class="fas fa-phone"></i>
+<div>
+<h4>Phone Number</h4>
+<span><a href="tel:9034082340">9034082340</a></span>
+</div>
+</div>
+
+<div class="contact-detail">
+<i class="fas fa-location-dot"></i>
+<div>
+<h4>Location</h4>
+<span>Ambala City, Haryana, India</span>
+</div>
+</div>
+</div>
+
+<form class="contact-form" id="contactForm">
+<h3>Send Us A Message</h3>
+
+<div class="form-group">
+<label for="contactName">Full Name</label>
+<input id="contactName" name="name" type="text" placeholder="Enter your name" required>
+</div>
+
+<div class="form-group">
+<label for="contactEmail">Email Address</label>
+<input id="contactEmail" name="email" type="email" placeholder="Enter your email" required>
+</div>
+
+<div class="form-group">
+<label for="contactPhone">Phone Number</label>
+<input id="contactPhone" name="phone" type="tel" placeholder="10-digit phone number" pattern="[0-9]{10}" maxlength="10" required>
+</div>
+
+<div class="form-group">
+<label for="contactMessage">Message</label>
+<textarea id="contactMessage" name="message" rows="4" placeholder="Write your message..." required></textarea>
+</div>
+
+<button class="btn btn-blue" type="submit">Submit Message <i class="fas fa-paper-plane"></i></button>
+</form>
+
+</div>
+</div>
+</section>
+
+<section class="newsletter">
+<div class="container">
+<h2>Stay Connected With NOVA</h2>
+<p>Subscribe to receive updates about new arrivals and special offers.</p>
+<form id="newsletterForm">
+<input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+<button type="submit" class="btn btn-blue">Subscribe</button>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+
+<div>
+<a href="#home" class="logo" style="color:white">NO<span>VA.</span></a>
+<p>NOVA – Shop Everything You Love. Your destination for fashion, electronics, accessories and lifestyle products.</p>
+
+<div class="socials">
+<a href="https://instagram.com/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="https://facebook.com/" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+<a href="https://youtube.com/" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+<a href="https://x.com/" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+</div>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#categories">Categories</a>
+<a href="#about">About Us</a>
+</div>
+
+<div>
+<h3>Customer Support</h3>
+<a href="#contact">Contact Us</a>
+<a href="#contact">Help Center</a>
+<a href="#contact">Privacy Policy</a>
+<a href="#contact">Terms & Conditions</a>
+</div>
+
+<div>
+<h3>Contact Details</h3>
+<p><i class="fas fa-user"></i> Website Creator: Gaurav Rajput</p>
+<p><i class="fas fa-envelope"></i>
+<a href="mailto:Gauravnova@gmail.com">Gauravnova@gmail.com</a></p>
+<p><i class="fas fa-phone"></i>
+<a href="tel:9034082340">9034082340</a></p>
+<p><i class="fas fa-location-dot"></i> Ambala City, Haryana, India</p>
+</div>
+
+</div>
+
+<div class="copyright">
+Copyright © 2026 NOVA. All Rights Reserved.
+<br>
+Website Created By Gaurav Rajput | Ambala City
+</div>
+
+</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-sidebar" id="cartSidebar">
+<div class="cart-header">
+<h2><i class="fas fa-shopping-bag"></i> My Shopping Cart</h2>
+<button class="close-btn" onclick="closeCart()" aria-label="Close cart">&times;</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-footer">
+<div class="cart-total"><span>Total Amount</span><span id="cartTotal">₹0</span></div>
+<button class="btn btn-blue" onclick="openCheckout()">Proceed to Checkout <i class="fas fa-arrow-right"></i></button>
+</div>
+</aside>
+
+<div class="modal" id="authModal" onclick="if(event.target===this)closeModal('authModal')">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal('authModal')" aria-label="Close">&times;</button>
+<h2 id="authTitle">Welcome Back!</h2>
+<p class="modal-subtitle" id="authSubtitle">Login to your NOVA account.</p>
+
+<div class="auth-tabs">
+<button id="loginTab" class="active" onclick="switchAuth('login')">Login</button>
+<button id="registerTab" onclick="switchAuth('register')">Register</button>
+</div>
+
+<form class="auth-form" id="authForm">
+<div class="form-group" id="nameGroup" style="display:none">
+<label>Full Name</label>
+<input type="text" id="authName" placeholder="Enter your full name">
+</div>
+
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" id="authEmail" placeholder="Enter your email" required>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input type="password" id="authPassword" placeholder="Enter password" minlength="6" required>
+</div>
+
+<button type="submit" class="btn btn-blue">Login</button>
+</form>
+
+<div class="auth-switch" id="authSwitch">
+Don't have an account? <button onclick="switchAuth('register')">Register Now</button>
+</div>
+
+<p style="font-size:10px;color:#999;text-align:center;margin-top:15px">Frontend demonstration only. Do not use real passwords.</p>
+</div>
+</div>
+
+<div class="modal" id="quickModal" onclick="if(event.target===this)closeModal('quickModal')">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal('quickModal')" aria-label="Close">&times;</button>
+<div id="quickContent"></div>
+</div>
+</div>
+
+<div class="modal" id="checkoutModal" onclick="if(event.target===this)closeModal('checkoutModal')">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal('checkoutModal')" aria-label="Close">&times;</button>
+<h2>Checkout</h2>
+<p class="modal-subtitle">Enter your delivery details to place your demo order.</p>
+
+<div class="checkout-summary" id="checkoutSummary"></div>
+
+<form id="checkoutForm">
+<div class="form-group"><label>Full Name</label><input name="name" type="text" placeholder="Your full name" required></div>
+<div class="form-group"><label>Email Address</label><input name="email" type="email" placeholder="Your email" required></div>
+<div class="form-group"><label>Phone Number</label><input name="phone" type="tel" placeholder="10-digit phone number" pattern="[0-9]{10}" maxlength="10" required></div>
+<div class="form-group"><label>Delivery Address</label><textarea name="address" rows="3" placeholder="House number, street and area" required></textarea></div>
+<div class="form-group"><label>City</label><input name="city" type="text" placeholder="City" required></div>
+<div class="form-group"><label>PIN Code</label><input name="pin" type="text" placeholder="6-digit PIN code" pattern="[0-9]{6}" maxlength="6" required></div>
+<button type="submit" class="btn btn-blue" style="width:100%">Place Order <i class="fas fa-check"></i></button>
+</form>
+
+<p style="font-size:10px;color:#999;margin-top:12px">Demo checkout only. No real payment will be processed.</p>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" onclick="scrollToTop()" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+const products=[
+{id:1,name:"Wireless Headphones",category:"Electronics",price:2499,oldPrice:3999,rating:4.8,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",description:"Enjoy premium sound quality and comfortable wireless listening."},
+{id:2,name:"Classic Wrist Watch",category:"Watches",price:1999,oldPrice:2999,rating:4.6,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",description:"A stylish watch with an elegant and timeless design."},
+{id:3,name:"Premium Sneakers",category:"Shoes",price:2799,oldPrice:3999,rating:4.9,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",description:"Modern sneakers designed for style and everyday comfort."},
+{id:4,name:"Urban Backpack",category:"Accessories",price:1499,oldPrice:2299,rating:4.5,image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600",description:"A practical backpack with a stylish everyday design."},
+{id:5,name:"Digital Camera",category:"Electronics",price:5999,oldPrice:7999,rating:4.7,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600",description:"Capture memorable moments with this modern camera."},
+{id:6,name:"Premium Sunglasses",category:"Fashion",price:999,oldPrice:1599,rating:4.4,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600",description:"Modern sunglasses with a stylish and elegant frame."},
+{id:7,name:"Casual Jacket",category:"Fashion",price:1899,oldPrice:2999,rating:4.6,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600",description:"A fashionable jacket for a modern casual look."},
+{id:8,name:"Smart Watch Pro",category:"Electronics",price:3499,oldPrice:4999,rating:4.8,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",description:"A modern smartwatch for your everyday lifestyle."},
+{id:9,name:"Travel Water Bottle",category:"Accessories",price:599,oldPrice:999,rating:4.3,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600",description:"A reusable water bottle for daily use and travel."},
+{id:10,name:"Modern Table Lamp",category:"Home & Living",price:1299,oldPrice:1999,rating:4.5,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600",description:"Give your home an elegant and comfortable atmosphere."},
+{id:11,name:"Bluetooth Speaker",category:"Electronics",price:1599,oldPrice:2499,rating:4.7,image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",description:"Enjoy powerful music with a compact portable speaker."},
+{id:12,name:"Women's Handbag",category:"Fashion",price:2199,oldPrice:3499,rating:4.6,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",description:"A beautiful handbag for modern everyday fashion."}
+];
+
+let cart=JSON.parse(localStorage.getItem("novaCart"))||[];
+let wishlist=JSON.parse(localStorage.getItem("novaWishlist"))||[];
+let currentCategory="All",authMode="login",toastTimer;
+
+function money(amount){
+return "₹"+amount.toLocaleString("en-IN");
+}
+
+function getProduct(id){
+return products.find(p=>p.id===Number(id));
+}
+
+function getDiscount(p){
+return Math.round((1-p.price/p.oldPrice)*100);
+}
+
+function saveData(){
+localStorage.setItem("novaCart",JSON.stringify(cart));
+localStorage.setItem("novaWishlist",JSON.stringify(wishlist));
+}
+
+function showToast(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>toast.classList.remove("show"),2500);
+}
+
+function displayProducts(){
+const grid=document.getElementById("productGrid");
+const search=document.getElementById("searchInput").value.toLowerCase().trim();
+const sort=document.getElementById("sortSelect").value;
+
+let filtered=products.filter(p=>
+(currentCategory==="All"||p.category===currentCategory)&&
+(p.name.toLowerCase().includes(search)||p.category.toLowerCase().includes(search))
+);
+
+if(sort==="low")filtered.sort((a,b)=>a.price-b.price);
+if(sort==="high")filtered.sort((a,b)=>b.price-a.price);
+
+if(!filtered.length){
+grid.innerHTML='<div class="empty-products"><i class="fas fa-search" style="font-size:30px"></i><h3 style="margin:12px 0">No Products Found</h3><p>Try another search or category.</p></div>';
+return;
+}
+
+grid.innerHTML=filtered.map(p=>{
+const wished=wishlist.includes(p.id);
+return `<div class="product-card">
+<div class="product-image">
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+<span class="discount">${getDiscount(p)}% OFF</span>
+<button class="wish-btn ${wished?'active':''}" onclick="toggleWishlist(${p.id})" aria-label="Add to wishlist"><i class="${wished?'fas':'far'} fa-heart"></i></button>
+</div>
+<div class="product-info">
+<span class="product-category">${p.category}</span>
+<h3>${p.name}</h3>
+<div class="rating">★ ${p.rating}</div>
+<div class="price">${money(p.price)} <span class="old-price">${money(p.oldPrice)}</span></div>
+<div class="product-buttons">
+<button class="add-cart" onclick="addToCart(${p.id})"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+<button class="buy-now" onclick="buyNow(${p.id})">Buy Now</button>
+</div>
+<button onclick="quickView(${p.id})" style="width:100%;background:transparent;color:var(--blue-dark);margin-top:12px;font-size:11px"><i class="fas fa-eye"></i> Quick View</button>
+</div>
+</div>`;
+}).join("");
+}
+
+document.getElementById("searchInput").addEventListener("input",displayProducts);
+document.getElementById("sortSelect").addEventListener("change",displayProducts);
+
+document.getElementById("filters").addEventListener("click",e=>{
+const b=e.target.closest(".filter-btn");
+if(!b)return;
+currentCategory=b.dataset.category;
+document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+displayProducts();
+});
+
+function filterCategory(category){
+currentCategory=category;
+document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.category===category));
+displayProducts();
+document.getElementById("shop").scrollIntoView();
+}
+
+function focusSearch(){
+document.getElementById("shop").scrollIntoView();
+setTimeout(()=>document.getElementById("searchInput").focus(),400);
+}
+
+function addToCart(id){
+const item=cart.find(x=>x.id===id);
+if(item)item.quantity++;
+else cart.push({id,quantity:1});
+updateCart();
+showToast("Product added to your cart!");
+}
+
+function updateCart(){
+saveData();
+const count=cart.reduce((s,x)=>s+x.quantity,0);
+const total=cart.reduce((s,x)=>s+getProduct(x.id).price*x.quantity,0);
+
+document.getElementById("cartCount").textContent=count;
+document.getElementById("cartTotal").textContent=money(total);
+
+const box=document.getElementById("cartItems");
+
+if(!cart.length){
+box.innerHTML='<div style="text-align:center;padding:60px 10px;color:#88796D"><i class="fas fa-shopping-bag" style="font-size:40px"></i><h3 style="margin-top:15px">Your Cart is Empty</h3><p style="font-size:12px;margin-top:8px">Add some products to start shopping!</p></div>';
+return;
+}
+
+box.innerHTML=cart.map(item=>{
+const p=getProduct(item.id);
+return `<div class="cart-item">
+<img src="${p.image}" alt="${p.name}">
+<div class="cart-details">
+<h4>${p.name}</h4>
+<p>${money(p.price)}</p>
+<div class="quantity">
+<button onclick="changeQuantity(${p.id},-1)">-</button>
+<span>${item.quantity}</span>
+<button onclick="changeQuantity(${p.id},1)">+</button>
+<button class="remove-btn" onclick="removeCart(${p.id})">Remove</button>
+</div>
+</div>
+</div>`;
+}).join("");
+}
+
+function changeQuantity(id,change){
+const item=cart.find(x=>x.id===id);
+if(!item)return;
+item.quantity+=change;
+if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
+updateCart();
+}
+
+function removeCart(id){
+cart=cart.filter(x=>x.id!==id);
+updateCart();
+showToast("Product removed from cart!");
+}
+
+function openCart(){
+document.getElementById("cartSidebar").classList.add("show");
+document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart(){
+document.getElementById("cartSidebar").classList.remove("show");
+document.getElementById("overlay").classList.remove("show");
+}
+
+function buyNow(id){
+const item=cart.find(x=>x.id===id);
+if(item)item.quantity++;
+else cart.push({id,quantity:1});
+updateCart();
+openCheckout();
+}
+
+function toggleWishlist(id){
+if(wishlist.includes(id)){
+wishlist=wishlist.filter(x=>x!==id);
+showToast("Removed from wishlist!");
+}else{
+wishlist.push(id);
+showToast("Added to wishlist!");
+}
+saveData();
+document.getElementById("wishCount").textContent=wishlist.length;
+displayProducts();
+}
+
+function showWishlist(){
+if(!wishlist.length){
+showToast("Your wishlist is empty!");
+return;
+}
+const names=wishlist.map(id=>getProduct(id).name);
+alert("YOUR NOVA WISHLIST\n\n"+names.map((n,i)=>(i+1)+". "+n).join("\n"));
+}
+
+function quickView(id){
+const p=getProduct(id);
+document.getElementById("quickContent").innerHTML=`
+<div class="quick-product">
+<img src="${p.image}" alt="${p.name}">
+<div>
+<span class="product-category">${p.category}</span>
+<h3>${p.name}</h3>
+<div class="rating">★ ${p.rating}</div>
+<div class="price">${money(p.price)}</div>
+<p>${p.description}</p>
+<button class="btn btn-blue" onclick="addToCart(${p.id});closeModal('quickModal')">Add to Cart</button>
+</div>
+</div>`;
+document.getElementById("quickModal").classList.add("show");
+}
+
+function openAuth(){
+document.getElementById("authModal").classList.add("show");
+}
+
+function switchAuth(mode){
+authMode=mode;
+
+const nameGroup=document.getElementById("nameGroup");
+const nameInput=document.getElementById("authName");
+const loginTab=document.getElementById("loginTab");
+const registerTab=document.getElementById("registerTab");
+const title=document.getElementById("authTitle");
+const subtitle=document.getElementById("authSubtitle");
+const submit=document.querySelector("#authForm button[type='submit']");
+const authSwitch=document.getElementById("authSwitch");
+
+if(mode==="register"){
+nameGroup.style.display="block";
+nameInput.required=true;
+title.textContent="Create Your Account";
+subtitle.textContent="Join the NOVA shopping community.";
+submit.textContent="Register Now";
+loginTab.classList.remove("active");
+registerTab.classList.add("active");
+authSwitch.innerHTML='Already have an account? <button type="button" onclick="switchAuth(\'login\')">Login Now</button>';
+}else{
+nameGroup.style.display="none";
+nameInput.required=false;
+title.textContent="Welcome Back!";
+subtitle.textContent="Login to your NOVA account.";
+submit.textContent="Login";
+registerTab.classList.remove("active");
+loginTab.classList.add("active");
+authSwitch.innerHTML='Don\'t have an account? <button type="button" onclick="switchAuth(\'register\')">Register Now</button>';
+}
+}
+
+document.getElementById("authForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const name=document.getElementById("authName").value.trim();
+const email=document.getElementById("authEmail").value.trim();
+const password=document.getElementById("authPassword").value;
+
+if(password.length<6){
+showToast("Password must contain at least 6 characters.");
+return;
+}
+
+if(authMode==="register"&&!name){
+showToast("Please enter your full name.");
+return;
+}
+
+showToast(authMode==="register"?"Registration successful! Demo account created.":"Login demonstration successful!");
+document.getElementById("loginButton").textContent="Account";
+console.log("Demo user:",name,email);
+this.reset();
+closeModal("authModal");
+});
+
+function openCheckout(){
+if(!cart.length){
+showToast("Your cart is empty!");
+return;
+}
+
+const total=cart.reduce((s,x)=>s+getProduct(x.id).price*x.quantity,0);
+
+const rows=cart.map(x=>{
+const p=getProduct(x.id);
+return `<div><span>${p.name} × ${x.quantity}</span><span>${money(p.price*x.quantity)}</span></div>`;
+}).join("");
+
+document.getElementById("checkoutSummary").innerHTML=`
+<h3 style="margin-bottom:12px">Order Summary</h3>
+${rows}
+<div class="total"><span>Total Amount</span><span>${money(total)}</span></div>`;
+
+closeCart();
+document.getElementById("checkoutModal").classList.add("show");
+}
+
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+e.preventDefault();
+if(!this.reportValidity())return;
+
+if(!cart.length){
+closeModal("checkoutModal");
+showToast("Your cart is empty!");
+return;
+}
+
+const data=new FormData(this);
+const name=data.get("name");
+const total=cart.reduce((s,x)=>s+getProduct(x.id).price*x.quantity,0);
+const order="NOVA"+Date.now().toString().slice(-8);
+
+alert("ORDER PLACED SUCCESSFULLY!\n\nThank you, "+name+"!\n\nOrder ID: "+order+"\nTotal Amount: "+money(total)+"\n\nThis is a demonstration order. No real payment was processed.");
+
+cart=[];
+updateCart();
+this.reset();
+closeModal("checkoutModal");
+});
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+if(!this.reportValidity())return;
+
+const name=document.getElementById("contactName").value.trim();
+showToast("Thank you "+name+"! Your message was submitted in this demo.");
+this.reset();
+});
+
+document.getElementById("newsletterForm").addEventListener("submit",function(e){
+e.preventDefault();
+showToast("Thank you for subscribing to NOVA!");
+this.reset();
+});
+
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(a=>
+a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("show"))
+);
+
+function closeModal(id){
+document.getElementById(id).classList.remove("show");
+}
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){
+document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));
+closeCart();
+}
+});
+
+window.addEventListener("scroll",()=>{
+document.getElementById("backTop").classList.toggle("show",window.scrollY>400);
+});
+
+function scrollToTop(){
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function initializeWebsite(){
+cart=cart.filter(x=>getProduct(x.id)&&Number.isInteger(x.quantity)&&x.quantity>0);
+wishlist=wishlist.filter(id=>getProduct(id));
+document.getElementById("wishCount").textContent=wishlist.length;
+displayProducts();
+updateCart();
+}
+
+initializeWebsite();
+</script>
+
+</body>
+</html>
